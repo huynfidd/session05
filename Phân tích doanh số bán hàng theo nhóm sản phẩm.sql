@@ -1,0 +1,14 @@
+SELECT 
+    p.category AS category,
+    SUM(o.total_price) AS total_sales,
+    SUM(o.quantity) AS total_quantity
+FROM 
+    products p
+JOIN 
+    orders o ON p.product_id = o.product_id
+GROUP BY 
+    p.category
+HAVING 
+    SUM(o.total_price) > 2000
+ORDER BY 
+    total_sales DESC;
